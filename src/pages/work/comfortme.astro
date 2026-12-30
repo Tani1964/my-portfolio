@@ -1,0 +1,52 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import PaymentRace from "../../components/PaymentRace.astro";
+---
+
+<CaseStudy slug="comfortme">
+  <p>
+    ComfortMe runs scheduled buses that people book by the seat. Riders use a website or a mobile
+    app. Staff use an admin console to plan routes, assign buses and drivers, and handle refunds.
+    Marshals use it at the stop to check people in.
+  </p>
+  <p>I designed and built all of it for the client.</p>
+
+  <h2>Two riders, one seat</h2>
+  <p>
+    Checking that a seat is free and then booking it leaves a gap. Two riders can both see the seat
+    as free, and both pay. So a booking locks the seat’s row in PostgreSQL before it looks. The
+    second rider waits a moment, then sees that the seat has gone.
+  </p>
+  <p>
+    That isn’t enough when payment takes minutes on another company’s page. Seats are therefore held
+    before the rider is sent to pay, with a time limit that depends on how they are paying. If the
+    payment fails, the seats are released immediately.
+  </p>
+
+  <h2>One payment, two messages</h2>
+  <p>
+    After a successful payment, the rider’s browser comes back to the site, and the payment
+    company’s server also calls the API. Either can arrive first, or both at once.
+  </p>
+  <PaymentRace />
+  <p>
+    My first version read the payment’s status and then decided what to do. Two simultaneous
+    requests could both read “pending” and both do the work. Now a single update decides, and the
+    database lets only one request win it. Refunds and wallet credits follow the same rule: each can
+    be asked for many times but happens once.
+  </p>
+
+  <h2>Fewer services</h2>
+  <p>
+    I first built the backend as about fifteen small services behind a gateway. For one engineer and
+    one product, that meant many deployments and little benefit. I moved it into a single
+    application, keeping booking, payments, wallet and the rest as separate modules. There is now
+    one thing to deploy and one place to look when something breaks.
+  </p>
+
+  <h2>Where it is now</h2>
+  <p>
+    The service is live at <a href="https://comfortmeng.com">comfortmeng.com</a> and takes payments
+    through two companies, Paystack and Flutterwave. The code belongs to the client and is private.
+  </p>
+</CaseStudy>

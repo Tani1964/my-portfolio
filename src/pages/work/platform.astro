@@ -1,0 +1,65 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+---
+
+<CaseStudy slug="platform">
+  <p>
+    NewWave builds many products, in areas such as insurance, banking and health. Each one needs a
+    database, sign-in, web addresses with certificates, messaging, secrets and a way to deploy.
+    Setting those up by hand is slow, and no two products end up the same.
+  </p>
+
+  <h2>What I built</h2>
+  <p>
+    The platform is described in one Terraform repository, and I have written most of it. About
+    thirty reusable modules cover the shared parts: PostgreSQL, Kafka, Redis, TigerBeetle, Keycloak
+    for sign-in, APISIX for incoming traffic, and Vault for secrets. A product is a short stack that
+    puts the modules it needs together.
+  </p>
+
+  <h2>Decisions that mattered</h2>
+  <ul>
+    <li>
+      <strong>One state file per stack.</strong> A mistake while changing one product can’t plan
+      changes to another. The cost is that updating a shared module means applying it stack by
+      stack.
+    </li>
+    <li>
+      <strong>Secrets stay out of the repository.</strong> Stacks name the secret they need, and
+      Terraform reads it from the cluster. Only example settings are committed.
+    </li>
+    <li>
+      <strong>Operators run the databases.</strong> PostgreSQL, Kafka and Redis are managed by
+      Kubernetes operators, so failover and upgrades follow the same steps everywhere.
+    </li>
+    <li>
+      <strong>Sign-in is shared, users are not.</strong> Products use the same Keycloak installation
+      with a separate realm each, so an account in one product means nothing in another.
+    </li>
+  </ul>
+
+  <h2>A failure worth remembering</h2>
+  <p>
+    One product’s AI assistant kept showing gateway errors, although its own logs said that every
+    request had succeeded. Both were right. Some answers took longer than the gateway was willing to
+    wait, so it gave up on requests that then finished normally. The time limits along the path now
+    agree with each other.
+  </p>
+
+  <h2>Building on it as well</h2>
+  <p>
+    I also write features in the products that run here, including insurance, pensions and the
+    handling of medical payment disputes. Using my own platform every day is the quickest way to
+    find out what is awkward about it.
+  </p>
+  <p class="muted">
+    This is my employer’s private code, so I’ve described the approach and left out names and
+    internal details.
+  </p>
+</CaseStudy>
+
+<style>
+  strong {
+    font-weight: 600;
+  }
+</style>

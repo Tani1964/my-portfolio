@@ -1,0 +1,53 @@
+---
+const steps = [
+  ["Rider’s browser returns from the payment page", "Asks to confirm payment 81"],
+  ["Payment company’s server calls at the same moment", "Says payment 81 succeeded"],
+  ["Database changes 81 from pending to paid", "Only one request can make this change"],
+  ["The request that made it", "Creates the booking and sends the ticket"],
+  ["The other request", "Finds 81 already paid and returns the same booking"],
+];
+---
+
+<figure>
+  <figcaption>One payment, reported twice</figcaption>
+  <ol role="list">
+    {steps.map(([what, result]) => (
+      <li>
+        <span>{what}</span>
+        <span class="muted">{result}</span>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  figure {
+    padding: 1.5rem clamp(1rem, 4vw, 2rem);
+    background: var(--tint);
+  }
+
+  figcaption {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--ink);
+    font-weight: 600;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.125rem 2rem;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  @media (max-width: 42rem) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

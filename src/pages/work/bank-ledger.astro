@@ -1,0 +1,59 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import LedgerDemo from "../../components/LedgerDemo.astro";
+
+const repo = "https://github.com/Tani1964/BankAppApi/blob/main";
+---
+
+<CaseStudy slug="bank-ledger">
+  <p>
+    My first version of this project stored a balance as a number that any request could overwrite.
+    It worked until you asked how a balance came to be what it was. This version is a full rebuild
+    around one rule: money only moves between accounts, and every movement is written down twice.
+  </p>
+
+  <h2>Double entry</h2>
+  <p>
+    Each payment writes a debit to one account and an equal credit to another. If the two columns
+    ever differ, something is wrong, and you know it immediately.
+  </p>
+  <LedgerDemo />
+
+  <h2>Sending the same payment twice</h2>
+  <p>
+    A phone that loses its connection can’t tell whether a payment went through, so it asks again.
+    Every request carries a unique key. The key is saved in the same database transaction as the
+    money, so there is never a moment when one exists without the other. A repeated request gets the
+    original receipt back.
+  </p>
+
+  <h2>The database has the last word</h2>
+  <p>
+    Rules that live only in application code last until someone finds a way around the application.
+    Here,
+    <a href={`${repo}/src/BankApp.Api/Infrastructure/LedgerRules.cs`}>PostgreSQL enforces them</a>.
+    It refuses to change or delete a ledger entry, to save a payment that doesn’t balance, or to
+    store a balance that differs from the entries behind it. Mistakes are corrected with a new,
+    opposite entry.
+  </p>
+
+  <h2>Many payments at once</h2>
+  <p>
+    Payments from one account take turns, using row locks. Accounts are always locked in the same
+    order. Otherwise two people paying each other at the same moment could each wait for the other
+    for ever. The reasons for this and five other choices are in short
+    <a href="https://github.com/Tani1964/BankAppApi/tree/main/docs/adr">decision records</a>.
+  </p>
+
+  <h2>Does it hold?</h2>
+  <p>
+    The tests run the real API against a real PostgreSQL, including duplicate requests, simultaneous
+    payments, a crash just before saving, and direct attempts to edit the ledger with SQL. To check
+    the tests themselves, safeguards were removed one at a time. One removal, the account lock, went
+    unnoticed. The test meant to catch it wasn’t creating real contention, so it was rewritten.
+  </p>
+  <p class="muted">
+    This is a simulation for learning. It isn’t connected to any payment system and isn’t meant for
+    real money.
+  </p>
+</CaseStudy>

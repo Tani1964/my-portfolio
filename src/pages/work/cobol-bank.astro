@@ -1,0 +1,54 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import Code from "../../components/Code.astro";
+
+const repo = "https://github.com/Tani1964/cobol_system_I/blob/HEAD";
+const rollback = `7000-ROLLBACK.
+    IF DST-CREDITED
+        MOVE "RESTORE" TO AUQ-OPERATION
+        CALL "ACCOUNT-UPDATE" USING AUQ-REQUEST DST-RECORD
+                                    SUB-AREA
+        IF SUB-OK
+            MOVE "N" TO WS-DST-CREDITED
+        ELSE
+            MOVE "Y" TO WS-ROLLBACK-FAILED
+        END-IF
+    END-IF`;
+---
+
+<CaseStudy slug="cobol-bank">
+  <p>
+    COBOL still runs a great deal of banking, and I wanted to understand how those systems are put
+    together. So I built a small one: customers, accounts, deposits, withdrawals, transfers,
+    reversals, an audit trail and end-of-day batch jobs. It all runs on a laptop.
+  </p>
+
+  <h2>No database to lean on</h2>
+  <p>
+    Accounts live in indexed files. A transfer changes two records and adds a line to the ledger,
+    and any of those writes can fail. A database would undo the others. Here, that is the program’s
+    job.
+  </p>
+  <p>
+    Before it changes anything, the posting engine keeps a copy of both accounts. If a later step
+    fails, it puts them back. If putting them back fails too, it says so clearly and asks for a
+    person to repair the books, instead of pretending that all is well.
+  </p>
+  <Code code={rollback} caption="Part of the rollback in TXN-POST.cob" />
+
+  <h2>Testing the failure</h2>
+  <p>
+    Code that only runs when something breaks is easy to get wrong and hard to try out. The
+    <a href={`${repo}/src/services/TXN-POST.cob`}>posting engine</a> has a test mode that makes the
+    credit or the ledger write fail on purpose. The tests then check that both balances are
+    untouched and that no ledger entry was left behind. All 227 checks in the suite pass.
+  </p>
+
+  <h2>What it taught me</h2>
+  <p>
+    A database transaction hides a surprising amount of work. Having written the undo step by hand,
+    I think harder about what happens whenever one operation spans two systems that can’t share a
+    transaction, which in modern software is most of the time.
+  </p>
+  <p class="muted">This is a learning project with invented data. No bank has used it.</p>
+</CaseStudy>

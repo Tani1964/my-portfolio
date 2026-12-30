@@ -1,0 +1,243 @@
+---
+import Base from "../layouts/Base.astro";
+import { community, education, jobs, person, skills } from "../data/profile";
+import { projects } from "../data/work";
+
+const strip = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
+// Project links are absolute because this page is also printed to the PDF.
+const outside = projects.filter((p) => p.resume);
+---
+
+<Base
+  title={`Résumé – ${person.name}`}
+  description={`Résumé of ${person.fullName}, software engineer in ${person.location}.`}
+>
+  <div class="top">
+    <div>
+      <h1>{person.fullName}</h1>
+      <p>
+        {person.role}, {person.location}. Open to remote work.
+      </p>
+    </div>
+    <a class="download" href={person.resume} download>
+      Download PDF
+    </a>
+  </div>
+  <ul class="contact" role="list">
+    <li>
+      <a href={`mailto:${person.email}`}>{person.email}</a>
+    </li>
+    <li>
+      <a href={person.github}>{strip(person.github)}</a>
+    </li>
+    <li>
+      <a href={person.linkedin}>{strip(person.linkedin)}</a>
+    </li>
+  </ul>
+
+  <section class="section">
+    <h2>Experience</h2>
+    <ol class="entries" role="list">
+      {jobs.map((job) => (
+        <li class="entry">
+          <span class="margin">{job.when}</span>
+          <div>
+            <h3>
+              {job.title}, {job.org} <span class="muted place">{job.place}</span>
+            </h3>
+            <ul>
+              {job.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>Selected projects</h2>
+    <ol class="entries" role="list">
+      {outside.map((p) => (
+        <li class="entry">
+          <span class="margin">{p.kind}</span>
+          <div>
+            <h3>
+              <a href={new URL(`/work/${p.slug}`, Astro.site)}>{p.title}</a>
+            </h3>
+            <p>
+              {p.resume} <span class="muted">{p.stack}.</span>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>Skills</h2>
+    <dl class="entries">
+      {skills.map(({ area, items }) => (
+        <div class="entry">
+          <dt class="margin">{area}</dt>
+          <dd>{items}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section">
+    <h2>Education and community</h2>
+    <ul class="entries" role="list">
+      <li class="entry">
+        <span class="margin">Education</span>
+        <div>
+          <h3>
+            {education.degree}, {education.school}{" "}
+            <span class="muted place">{education.status}</span>
+          </h3>
+          <p>{education.certificates}</p>
+        </div>
+      </li>
+      <li class="entry">
+        <span class="margin">Community</span>
+        <ul class="plain" role="list">
+          {community.map((c) => (
+            <li>
+              {c.title}, {c.org}
+            </li>
+          ))}
+        </ul>
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-top: clamp(1.5rem, 5vw, 3.5rem);
+  }
+
+  .top p {
+    margin-top: 0.25rem;
+  }
+
+  .download {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition:
+      background-color 120ms,
+      color 120ms;
+  }
+
+  .download:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .section {
+    margin-top: 3rem;
+  }
+
+  .place {
+    font-weight: 400;
+  }
+
+  .entry ul:not(.plain) {
+    margin-top: 0.375rem;
+    padding-left: 1.2rem;
+  }
+
+  .entry li + li {
+    margin-top: 0.375rem;
+  }
+
+  dl.entries > div {
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h3 + p {
+    margin-top: 0.25rem;
+  }
+
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
+
+  @media print {
+    :global(body) {
+      font-size: 9.25pt;
+      line-height: 1.42;
+    }
+
+    :global(.page) {
+      max-width: none;
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 17pt;
+    }
+
+    h2,
+    h3 {
+      font-size: inherit;
+    }
+
+    .top {
+      padding: 0;
+    }
+
+    .download {
+      display: none;
+    }
+
+    .contact {
+      margin-top: 0.4rem;
+    }
+
+    .section {
+      margin-top: 1.15rem;
+    }
+
+    .section > h2 {
+      padding-bottom: 0.3rem;
+    }
+
+    .entry {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      column-gap: 1rem;
+      break-inside: avoid;
+    }
+
+    .section > .entries > li {
+      padding-block: 0.5rem;
+    }
+
+    dl.entries > div {
+      padding-block: 0.25rem;
+    }
+
+    .entry li + li {
+      margin-top: 0.15rem;
+    }
+  }
+</style>

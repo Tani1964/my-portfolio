@@ -1,0 +1,264 @@
+---
+// A working ledger in the page. The first payment is rendered on the server, so the figure
+// makes sense without JavaScript; the buttons only appear when there is a script to run them.
+---
+
+<figure class="ledger" data-ledger>
+  <figcaption>
+    Ada starts with NGN 500 and pays Bola NGN 200. Pay again, or repeat the same request as a phone
+    would after losing its connection.
+  </figcaption>
+
+  <div class="controls" hidden>
+    <button type="button" data-action="pay">
+      Make a new payment
+    </button>
+    <button type="button" data-action="repeat">
+      Repeat the last request
+    </button>
+    <button type="button" data-action="reset" class="quiet">
+      Start again
+    </button>
+  </div>
+
+  <p class="status" role="status">
+    Payment 1 accepted.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Payment</th>
+        <th scope="col">Account</th>
+        <th scope="col" class="figure">
+          Debit
+        </th>
+        <th scope="col" class="figure">
+          Credit
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Ada</td>
+        <td class="figure">200</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Bola</td>
+        <td></td>
+        <td class="figure">200</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row" colspan="2">
+          Total
+        </th>
+        <td class="figure" data-total>
+          200
+        </td>
+        <td class="figure" data-total>
+          200
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <p class="balances">
+    Ada has <span data-balance="ada">300</span>, Bola has
+    <span data-balance="bola">200</span>. Together, always 500.
+  </p>
+</figure>
+
+<script>
+  const OPENING = 500;
+  const AMOUNT = 200;
+  const ACCOUNTS = ["Ada", "Bola"] as const;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-ledger]")) {
+    const status = root.querySelector(".status")!;
+    const rows = [...root.querySelectorAll<HTMLTableRowElement>("tbody tr")];
+    let payments = 1;
+    let lastRequest: "accepted" | "refused" = "accepted";
+
+    const render = (message: string) => {
+      rows.forEach((row, i) => {
+        const payment = Math.floor(i / 2) + 1;
+        const isDebit = i % 2 === 0;
+        const values =
+          payment <= payments
+            ? [
+                String(payment),
+                ACCOUNTS[i % 2]!,
+                isDebit ? String(AMOUNT) : "",
+                isDebit ? "" : String(AMOUNT),
+              ]
+            : ["", "", "", ""];
+        values.forEach((value, column) => {
+          const cell = row.cells[column]!;
+          cell.textContent = value;
+          cell.classList.toggle("figure", column > 1);
+        });
+      });
+
+      const moved = payments * AMOUNT;
+      root.querySelectorAll("[data-total]").forEach((cell) => (cell.textContent = String(moved)));
+      root.querySelector('[data-balance="ada"]')!.textContent = String(OPENING - moved);
+      root.querySelector('[data-balance="bola"]')!.textContent = String(moved);
+      status.textContent = message;
+    };
+
+    const actions: Record<string, () => void> = {
+      pay() {
+        if (OPENING - payments * AMOUNT < AMOUNT) {
+          lastRequest = "refused";
+          render("Refused: Ada doesn’t have enough. Nothing was written.");
+          return;
+        }
+        payments += 1;
+        lastRequest = "accepted";
+        render(`Payment ${payments} accepted.`);
+      },
+      repeat() {
+        render(
+          lastRequest === "accepted"
+            ? `Same key, same receipt: this is payment ${payments} again. No money moved.`
+            : "Tried again and refused again: Ada still doesn’t have enough.",
+        );
+      },
+      reset() {
+        payments = 1;
+        lastRequest = "accepted";
+        render("Payment 1 accepted.");
+      },
+    };
+
+    root.addEventListener("click", (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>("[data-action]");
+      if (button) actions[button.dataset["action"]!]?.();
+    });
+    root.querySelector<HTMLElement>(".controls")!.hidden = false;
+  }
+</script>
+
+<style>
+  .ledger {
+    padding: 1.5rem clamp(1rem, 4vw, 2rem);
+    background: var(--tint);
+  }
+
+  figcaption {
+    max-width: var(--measure);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .controls[hidden] {
+    display: none;
+  }
+
+  button {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition:
+      background-color 120ms,
+      color 120ms;
+  }
+
+  button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  button:active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .quiet {
+    border-color: transparent;
+    color: var(--muted);
+  }
+
+  .status {
+    /* Room for the longest message on a narrow screen, so the table never moves. */
+    min-height: 1.6em;
+    margin-top: 1.25rem;
+    font-weight: 600;
+  }
+
+  table {
+    width: 100%;
+    margin-top: 0.75rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    height: 2.4rem;
+    padding: 0 0.5rem 0 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  thead th {
+    border-bottom-color: var(--ink);
+    color: var(--muted);
+  }
+
+  .figure {
+    padding-right: 0;
+    text-align: right;
+  }
+
+  tfoot :is(th, td) {
+    border-top: 1px solid var(--ink);
+    border-bottom: 4px double var(--ink);
+    font-weight: 600;
+  }
+
+  .balances {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 34rem) {
+    .status {
+      min-height: 3.2em;
+    }
+  }
+
+  @media (max-width: 23rem) {
+    .status {
+      min-height: 4.8em;
+    }
+  }
+</style>

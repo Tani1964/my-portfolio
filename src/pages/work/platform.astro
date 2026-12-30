@@ -39,7 +39,24 @@ import { employer } from "../../data/profile";
     </li>
   </ul>
 
-  <h2>A failure worth remembering</h2>
+  <h2>Down to the hardware</h2>
+  <p>
+    Part of the platform runs on physical servers on our own premises, which I manage. Ceph provides
+    the storage, virtual machines run Talos Linux, and Kubernetes runs on top. There’s no cloud
+    provider to call when a disk or a node misbehaves.
+  </p>
+  <p>
+    One fault only appeared when the power had been fully off. A node would start, look through
+    every disk attached to it, and mistake volumes on its data disk for part of its own system. An
+    ordinary restart never showed the problem. Now a script detaches the data disk, starts the node,
+    waits until it has found the right partition, and only then attaches the disk again.
+  </p>
+  <p>
+    I wrote down each fault like this with its cause, and turned the fixes into scripts, so the
+    setup can be rebuilt on new hardware without learning it all again.
+  </p>
+
+  <h2>When both sides are right</h2>
   <p>
     One product’s AI assistant kept showing gateway errors, although its own logs said that every
     request had succeeded. Both were right. Some answers took longer than the gateway was willing to

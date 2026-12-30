@@ -45,7 +45,7 @@ export const projects: Project[] = [
     resume:
       "A platform where businesses fund campaigns and creators are paid for approved work. Double-entry ledger, reserved budgets, and bank withdrawals that are safe to retry.",
     role: "Sole engineer",
-    stack: "TypeScript, Next.js, MongoDB, Flutterwave, Vitest, Playwright",
+    stack: "TypeScript, Next.js, MongoDB, Flutterwave",
     links: [{ label: "runit-tech.com", url: "https://www.runit-tech.com/" }],
   },
   {
@@ -55,8 +55,9 @@ export const projects: Project[] = [
     kind: "Employment",
     summary: `A new product at ${employer} picks the database, sign-in and messaging it needs from about thirty Terraform modules, instead of starting from nothing.`,
     description: `How the products at ${employer} share one Kubernetes platform, described in Terraform.`,
-    role: "Main author of the Terraform repository",
-    stack: "Kubernetes, Terraform, Flux, Keycloak, APISIX, CloudNativePG, Kafka, TigerBeetle",
+    role: "I run the servers and wrote most of the Terraform",
+    stack:
+      "Kubernetes, Talos Linux, Ceph, Terraform, Flux, Keycloak, APISIX, CloudNativePG, Kafka, TigerBeetle",
     links: [],
   },
   {

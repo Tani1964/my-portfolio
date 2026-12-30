@@ -163,9 +163,21 @@ const nav = [
     padding-block: 0.375rem;
   }
 
+  /* Keeps the name and the menu on one line on phones. */
   @media (max-width: 26rem) {
+    header,
     header ul {
-      column-gap: 1.125rem;
+      column-gap: 0.75rem;
+    }
+
+    nav {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (max-width: 23.5rem) {
+    nav {
+      font-size: 0.875rem;
     }
   }
 

@@ -1,3 +1,5 @@
+import { employer } from "./profile";
+
 export type Kind = "Employment" | "Client work" | "Personal project";
 
 export interface Project {
@@ -51,10 +53,8 @@ export const projects: Project[] = [
     title: "One platform, many products",
     when: "2026",
     kind: "Employment",
-    summary:
-      "A new product at NewWave picks the database, sign-in and messaging it needs from about thirty Terraform modules, instead of starting from nothing.",
-    description:
-      "How the products at NewWave Technologies share one Kubernetes platform, described in Terraform.",
+    summary: `A new product at ${employer} picks the database, sign-in and messaging it needs from about thirty Terraform modules, instead of starting from nothing.`,
+    description: `How the products at ${employer} share one Kubernetes platform, described in Terraform.`,
     role: "Main author of the Terraform repository",
     stack: "Kubernetes, Terraform, Flux, Keycloak, APISIX, CloudNativePG, Kafka, TigerBeetle",
     links: [],

@@ -11,6 +11,8 @@ export const person = {
   resume: "/tani-ifegbesan-resume.pdf",
 };
 
+export const employer = "Fifty4Pay";
+
 interface Job {
   when: string;
   title: string;
@@ -27,7 +29,7 @@ export const jobs: Job[] = [
   {
     when: "2025 – now",
     title: "Software engineer",
-    org: "NewWave Technologies",
+    org: employer,
     place: "Remote",
     summary:
       "I run the platform our products are deployed on, and I build features in the products too: insurance, pensions, and disputes over medical payments. When the platform is awkward to use, I’m the first to know.",

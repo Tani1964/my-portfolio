@@ -32,9 +32,10 @@ export const jobs: Job[] = [
     org: employer,
     place: "Remote",
     summary:
-      "I run the platform our products are deployed on, and I build features in the products too: insurance, pensions, and disputes over medical payments. When the platform is awkward to use, I’m the first to know.",
+      "I run the platform our products are deployed on, from bare-metal servers on our own premises up to Kubernetes. I build features in the products too: insurance, pensions, and disputes over medical payments.",
     points: [
       "Wrote most of the Terraform behind the shared Kubernetes platform: about thirty reusable modules for databases, messaging, sign-in, routing and secrets.",
+      "Manage the on-premises, bare-metal infrastructure: physical servers running Ceph storage, Talos Linux and Kubernetes.",
       "Run single sign-on with Keycloak, traffic through Apache APISIX, and image delivery with Flux.",
       "Ship product features in TypeScript, Go, Python and Rust, across insurance, pensions and medical payment disputes.",
     ],
@@ -98,6 +99,9 @@ export const skills = [
   { area: "Languages", items: "TypeScript, Go, Python, Rust, C#, SQL, COBOL" },
   { area: "Backend", items: "Node.js, Next.js, ASP.NET Core, FastAPI, Temporal, Kafka" },
   { area: "Data", items: "PostgreSQL, TigerBeetle, Redis, MongoDB" },
-  { area: "Platform", items: "Kubernetes, Terraform, Flux, Docker, Keycloak, APISIX, Prometheus" },
+  {
+    area: "Platform",
+    items: "Kubernetes, Talos Linux, Ceph, Terraform, Flux, Docker, Keycloak, APISIX, Prometheus",
+  },
   { area: "Frontend", items: "React, React Native" },
 ];

@@ -35,6 +35,14 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 @view-transition {
   navigation: auto;
 }
@@ -61,12 +69,13 @@ html {
   text-size-adjust: 100%;
 }
 
+/* Line heights come to whole pixels (27, 24, 22), so lines are evenly spaced on every screen. */
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font:
-    400 1.0625rem / 1.6 "Schibsted Grotesk",
+    400 1.0625rem / calc(27 / 17) "Schibsted Grotesk",
     "Fallback",
     system-ui,
     sans-serif;
@@ -108,6 +117,7 @@ h1 {
 h2,
 h3 {
   font-size: 1.0625rem;
+  line-height: calc(22 / 17);
 }
 
 p,
@@ -155,7 +165,7 @@ a:active {
 .page {
   max-width: 62rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 3rem);
+  padding-inline: clamp(1rem, 5vw, 3rem);
 }
 
 /* One line of the book: something in the margin, and the entry it belongs to. */
@@ -177,6 +187,7 @@ a:active {
 
 .small {
   font-size: 0.9375rem;
+  line-height: calc(24 / 15);
 }
 
 .section {
@@ -201,7 +212,8 @@ a:active {
 }
 
 @media print {
-  :root {
+  :root,
+  :root[data-theme] {
     color-scheme: light;
     --paper: #fff;
   }

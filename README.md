@@ -1,7 +1,7 @@
 # Portfolio
 
 My website: <https://my-portfolio-qz59.vercel.app>. It is a static site built with
-[Astro](https://astro.build). The only JavaScript is the small ledger on the bank project page.
+[Astro](https://astro.build). The only JavaScript is the theme switch and the small ledger on the bank project page.
 
 ## Run it
 
@@ -23,6 +23,7 @@ npm run lint     # check formatting
 | `src/data/work.ts`      | The list of projects                                     |
 | `src/pages/work/`       | One page per case study                                  |
 | `src/styles/global.css` | Colours, type and the two-column layout                  |
+| `public/theme.js`       | The light and dark switch                                |
 | `vercel.json`           | Hosting settings and security headers                    |
 
 To update the résumé, edit `profile.ts` or `work.ts`, then run `npm run build`, `npm run assets` and

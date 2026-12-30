@@ -29,14 +29,14 @@ const structuredData = {
     set:html={JSON.stringify(structuredData)}
   />
   <section class="intro">
-    <div>
-      <h1>I build systems where the money has to add up.</h1>
+    <h1>I build systems where the money has to add up.</h1>
+    <div class="about">
       <p>
         I’m a software engineer in Lagos. At {jobs[0]!.org}, I run the Kubernetes platform that the
-        company’s products share. I’ve also built{" "}
-        <a href="/work/comfortme">a bus booking service</a>,{" "}
-        <a href="/work/runit">a platform that pays creators</a> and{" "}
-        <a href="/work/bank-ledger">a bank ledger</a>.
+        company’s products share, down to the physical servers. I’ve also built{" "}
+        <a href="/work/comfortme">a&nbsp;bus booking service</a>,{" "}
+        <a href="/work/runit">a&nbsp;platform that pays creators</a> and{" "}
+        <a href="/work/bank-ledger">a&nbsp;bank ledger</a>.
       </p>
       <p>
         Most of the work is in the awkward moments: the payment confirmed twice, the connection that
@@ -60,8 +60,8 @@ const structuredData = {
     <Image
       src={portrait}
       alt="Tani Ifegbesan, wearing glasses and a white shirt"
-      widths={[176, 352, 528]}
-      sizes="(max-width: 42rem) 7rem, 11rem"
+      widths={[176, 288, 352, 528]}
+      sizes="(max-width: 42rem) 6rem, 11rem"
       width={352}
       height={440}
       fit="cover"
@@ -159,22 +159,33 @@ const structuredData = {
 <style>
   .intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 11rem;
-    gap: 1.5rem clamp(2rem, 6vw, 5rem);
+    grid-template: "title photo" auto "about photo" 1fr / minmax(0, 1fr) 11rem;
+    column-gap: clamp(2rem, 6vw, 5rem);
     align-items: start;
     padding-top: clamp(1.5rem, 5vw, 3.5rem);
   }
 
-  .intro p {
+  .intro h1 {
+    grid-area: title;
+    /* Lines the capitals up with the top of the photo. */
+    margin-top: -0.25em;
+  }
+
+  .about {
+    grid-area: about;
+  }
+
+  .about p {
     max-width: var(--measure);
     margin-top: 1.25rem;
   }
 
-  .intro p + p {
+  .about p + p {
     margin-top: 0.75rem;
   }
 
   .intro img {
+    grid-area: photo;
     width: 100%;
     aspect-ratio: 4 / 5;
     background: #ebdfe0;
@@ -196,7 +207,12 @@ const structuredData = {
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.25rem;
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .clients a {
+    display: inline-block;
+    padding-block: 0.25rem;
   }
 
   div > h3 + p,
@@ -210,6 +226,7 @@ const structuredData = {
 
   .project h3 {
     font-size: 1.1875rem;
+    line-height: calc(24 / 19);
   }
 
   .stack > li + li {
@@ -251,12 +268,14 @@ const structuredData = {
 
   @media (max-width: 42rem) {
     .intro {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template: "title photo" auto "about about" auto / minmax(0, 1fr) 6rem;
+      column-gap: 1.25rem;
     }
+  }
 
-    .intro img {
-      order: -1;
-      width: 7rem;
+  @media (max-width: 26rem) {
+    .contact {
+      column-gap: 0.875rem;
     }
   }
 </style>

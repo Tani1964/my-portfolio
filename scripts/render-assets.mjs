@@ -41,9 +41,9 @@ await image(
   1200,
   630,
   `<div style="display:flex;flex-direction:column;height:630px;padding:72px 80px">
-    <p style="font-size:34px;font-weight:600">Tani Ifegbesan</p>
+    <p style="font-size:34px;font-weight:600">Tani Ifegbesan, software engineer</p>
     <p style="margin-top:auto;max-width:960px;font-size:62px;font-weight:500;line-height:1.18;letter-spacing:-.02em">
-      Software engineer working on payments, bookings, and the platforms they run on.</p>
+      I build systems where every naira and every seat has to add up.</p>
     <div style="margin-top:56px;border-top:10px double #17201c"></div></div>`,
 );
 const mark = readFileSync("public/favicon.svg", "utf8").replace(/<style>.*<\/style>/, "");

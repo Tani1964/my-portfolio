@@ -1,15 +1,14 @@
 ---
-const steps = [
-  ["Rider’s browser returns from the payment page", "Asks to confirm payment 81"],
-  ["Payment company’s server calls at the same moment", "Says payment 81 succeeded"],
-  ["Database changes 81 from pending to paid", "Only one request can make this change"],
-  ["The request that made it", "Creates the booking and sends the ticket"],
-  ["The other request", "Finds 81 already paid and returns the same booking"],
-];
+interface Props {
+  title: string;
+  steps: string[][];
+}
+
+const { title, steps } = Astro.props;
 ---
 
 <figure>
-  <figcaption>One payment, reported twice</figcaption>
+  <figcaption>{title}</figcaption>
   <ol role="list">
     {steps.map(([what, result]) => (
       <li>

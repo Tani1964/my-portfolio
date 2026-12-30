@@ -14,13 +14,13 @@ export const person = {
 interface Job {
   when: string;
   title: string;
-  org: string;
-  url?: string;
-  place: string;
+  org?: string;
+  place?: string;
   /** For the home page. */
   summary: string;
   /** For the résumé. */
   points: string[];
+  links?: { name: string; url: string }[];
 }
 
 export const jobs: Job[] = [
@@ -30,11 +30,25 @@ export const jobs: Job[] = [
     org: "NewWave Technologies",
     place: "Remote",
     summary:
-      "I run the Kubernetes platform that the company’s products share, and build features in the products themselves: insurance, pensions, and the handling of medical payment disputes.",
+      "I run the platform our products are deployed on, and I build features in the products too: insurance, pensions, and disputes over medical payments. When the platform is awkward to use, I’m the first to know.",
     points: [
-      "Wrote most of the Terraform behind the shared platform: about thirty reusable modules for databases, messaging, identity, routing and secrets, and a separate stack for each service.",
-      "Look after single sign-on with Keycloak, traffic through Apache APISIX, and image delivery with Flux.",
-      "Ship features in TypeScript, Go, Python and Rust across insurance, pension and dispute-handling products.",
+      "Wrote most of the Terraform behind the shared Kubernetes platform: about thirty reusable modules for databases, messaging, sign-in, routing and secrets.",
+      "Run single sign-on with Keycloak, traffic through Apache APISIX, and image delivery with Flux.",
+      "Ship product features in TypeScript, Go, Python and Rust, across insurance, pensions and medical payment disputes.",
+    ],
+  },
+  {
+    when: "2025 – 2026",
+    title: "Client projects",
+    summary:
+      "ComfortMe is the largest. I’ve also built websites for a law firm, a mining company and a roof-treatment company.",
+    points: [
+      "Built ComfortMe, described below, and websites for BSY Legal, Inter-Sol and GoNano. All four are live.",
+    ],
+    links: [
+      { name: "BSY Legal", url: "https://www.bsylegal.com/" },
+      { name: "Inter-Sol", url: "https://www.inter-solminingltd.com/" },
+      { name: "GoNano", url: "https://go-nano-web-app.vercel.app/" },
     ],
   },
   {
@@ -42,38 +56,30 @@ export const jobs: Job[] = [
     title: "Software engineer",
     org: "Runit Technologies",
     place: "Lagos",
-    url: "https://www.runit-tech.com/",
     summary:
-      "A small software company, where I designed and built web and mobile products for clients, and worked on RunIt, its own platform for paid creator campaigns.",
+      "I built web and mobile products at a small software company. One was a mobile app and admin dashboard for ACSII, an African and Caribbean sustainability and investment initiative.",
     points: [
-      "Led design and development for client organisations in law, mining, fashion and public events.",
-      "Worked on RunIt, where businesses fund campaigns and creators are paid for verified work.",
+      "Built web and mobile products for clients, including a mobile app and admin dashboard for ACSII, an African and Caribbean investment initiative.",
     ],
+    links: [{ name: "ACSII", url: "https://africancaribbeansummit.com/" }],
   },
-];
-
-export const clientSites = [
-  { name: "BSY Legal", url: "https://www.bsylegal.com/" },
-  { name: "Inter-Sol", url: "https://www.inter-solminingltd.com/" },
-  { name: "ACSII", url: "https://africancaribbeansummit.com/" },
-  { name: "Bos Kona", url: "https://www.boskona.com/" },
 ];
 
 export const community = [
   {
     title: "Team lead, Microsoft Learn Student Ambassadors",
     org: "University of Lagos",
-    detail: "Teaching and mentoring students in backend engineering and distributed systems.",
+    detail: "I teach and mentor students in backend engineering and distributed systems.",
   },
   {
     title: "Assistant software director, NACOS",
     org: "University of Lagos",
-    detail: "Workshops and hackathons for the computing students’ association.",
+    detail: "I help run workshops and hackathons for the computing students’ association.",
   },
   {
     title: "President, Youth Arm",
     org: "Strategic Women and Youth Institute",
-    detail: "Led its youth bootcamp and community technology work.",
+    detail: "I led its youth bootcamp and community technology work.",
   },
 ];
 

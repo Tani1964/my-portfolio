@@ -1,6 +1,14 @@
 ---
 import CaseStudy from "../../layouts/CaseStudy.astro";
-import PaymentRace from "../../components/PaymentRace.astro";
+import Steps from "../../components/Steps.astro";
+
+const steps = [
+  ["Rider’s browser returns from the payment page", "Asks to confirm payment 81"],
+  ["Payment company’s server calls at the same moment", "Says payment 81 succeeded"],
+  ["Database changes 81 from pending to paid", "Only one request can make this change"],
+  ["The request that made it", "Creates the booking and sends the ticket"],
+  ["The other request", "Finds 81 already paid and returns the same booking"],
+];
 ---
 
 <CaseStudy slug="comfortme">
@@ -13,9 +21,9 @@ import PaymentRace from "../../components/PaymentRace.astro";
 
   <h2>Two riders, one seat</h2>
   <p>
-    Checking that a seat is free and then booking it leaves a gap. Two riders can both see the seat
-    as free, and both pay. So a booking locks the seat’s row in PostgreSQL before it looks. The
-    second rider waits a moment, then sees that the seat has gone.
+    Check that a seat is free, then book it, and you’ve left a gap: two riders can both see it free,
+    and both pay. So a booking locks the seat’s row in PostgreSQL before it looks. The second rider
+    waits a moment, then sees that the seat has gone.
   </p>
   <p>
     That isn’t enough when payment takes minutes on another company’s page. Seats are therefore held
@@ -28,7 +36,7 @@ import PaymentRace from "../../components/PaymentRace.astro";
     After a successful payment, the rider’s browser comes back to the site, and the payment
     company’s server also calls the API. Either can arrive first, or both at once.
   </p>
-  <PaymentRace />
+  <Steps title="One payment, reported twice" steps={steps} />
   <p>
     My first version read the payment’s status and then decided what to do. Two simultaneous
     requests could both read “pending” and both do the work. Now a single update decides, and the

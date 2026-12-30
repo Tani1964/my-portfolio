@@ -41,14 +41,15 @@ export const jobs: Job[] = [
     when: "2025 – 2026",
     title: "Client projects",
     summary:
-      "ComfortMe is the largest. I’ve also built websites for a law firm, a mining company and a roof-treatment company.",
+      "ComfortMe is the largest. I’ve also built websites for a law firm, a mining company, a roof-treatment company and a footwear brand.",
     points: [
-      "Built ComfortMe, described below, and websites for BSY Legal, Inter-Sol and GoNano. All four are live.",
+      "Built ComfortMe, described below, and websites for BSY Legal, Inter-Sol, GoNano and Bos Kona. All five are live.",
     ],
     links: [
       { name: "BSY Legal", url: "https://www.bsylegal.com/" },
       { name: "Inter-Sol", url: "https://www.inter-solminingltd.com/" },
       { name: "GoNano", url: "https://go-nano-web-app.vercel.app/" },
+      { name: "Bos Kona", url: "https://www.boskona.com/" },
     ],
   },
   {

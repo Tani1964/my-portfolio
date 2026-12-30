@@ -1,0 +1,70 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import Steps from "../../components/Steps.astro";
+
+const steps = [
+  ["A business adds money", "Outside world → business"],
+  ["Its campaign is submitted", "Business → campaign budget"],
+  ["A creator’s work is approved", "Campaign budget → creator, on hold, and a fee to RunIt"],
+  ["The holding period ends", "Creator, on hold → creator, ready to withdraw"],
+  ["The creator withdraws", "Creator → outside world"],
+];
+---
+
+<CaseStudy slug="runit">
+  <p>
+    On RunIt, businesses put up a budget and creators earn from it: by completing social tasks,
+    clipping videos, making content for brands or reselling products. Every job is checked before
+    it’s paid, and creators withdraw to a Nigerian bank account.
+  </p>
+  <p>
+    It looks like a social product, but underneath it’s a money one. Most of the engineering went
+    into being able to answer one question: why does this person have ₦50?
+  </p>
+
+  <h2>Money is never created</h2>
+  <p>
+    No code adds to a balance directly. Every movement is a journal entry whose parts sum to zero,
+    so money can only move from one place to another. Even a deposit comes from somewhere: an
+    account that stands for the outside world.
+  </p>
+  <Steps title="One campaign, from deposit to withdrawal" steps={steps} />
+  <p>
+    Each entry has a reference made from the event behind it, such as the approval of one
+    submission. If a moderator double-clicks or a job runs twice, the second attempt finds the first
+    and moves nothing.
+  </p>
+
+  <h2>Budgets that can’t be overspent</h2>
+  <p>
+    A campaign’s budget is set aside when it’s submitted, so a business can’t promise the same money
+    twice. Each approval draws from that budget in a single conditional update. If two approvals
+    want the last ₦500, one gets it.
+  </p>
+
+  <h2>When the bank doesn’t answer</h2>
+  <p>
+    The hardest case is a withdrawal where the payment company never replies. Treat it as failed and
+    you may pay twice. Treat it as paid and someone may lose their money. So RunIt does neither. The
+    withdrawal stays in progress until the payment company says what happened, and if it can’t, a
+    person has to decide.
+  </p>
+
+  <h2>Not claiming more than I can check</h2>
+  <p>
+    YouTube is the only platform where RunIt can check a post automatically. Work on TikTok,
+    Instagram and the others goes to a person for review, and the product says so instead of showing
+    a “verified” badge it hasn’t earned.
+  </p>
+
+  <h2>Finding my own mistakes</h2>
+  <p>
+    Soon after building it, I went through payments, withdrawals and sign-in looking for faults, and
+    fixed sixteen. In one, a card payment that arrived after its order had expired was simply
+    dropped. It now goes to the buyer’s wallet. In another, simultaneous requests could get past the
+    daily withdrawal limit. The fixes came with tests, so they should stay fixed.
+  </p>
+  <p class="muted">
+    RunIt is live at <a href="https://www.runit-tech.com/">runit-tech.com</a>. The code is private.
+  </p>
+</CaseStudy>

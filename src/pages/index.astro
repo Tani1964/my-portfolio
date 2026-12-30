@@ -2,11 +2,11 @@
 import { Image } from "astro:assets";
 import portrait from "../assets/portrait.jpg";
 import Base from "../layouts/Base.astro";
-import { clientSites, community, education, jobs, person } from "../data/profile";
+import { community, education, jobs, person } from "../data/profile";
 import { alsoBuilt, projects } from "../data/work";
 
 const description =
-  "Software engineer in Lagos working on payments, bookings and the Kubernetes platforms beneath them.";
+  "Software engineer in Lagos. I build payment and booking systems, and the platforms they run on.";
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -30,16 +30,18 @@ const structuredData = {
   />
   <section class="intro">
     <div>
-      <h1>
-        I’m a software engineer in Lagos. I work on payments, bookings, and the platforms they run
-        on.
-      </h1>
+      <h1>I build systems where every naira and every seat has to add up.</h1>
       <p>
-        At {jobs[0]!.org}, I run the Kubernetes platform that the company’s products share. On my
-        own, I built <a href="/work/comfortme">ComfortMe</a>, a bus booking service in Nigeria, from
-        the database to the mobile app.
+        I’m a software engineer in Lagos. At {jobs[0]!.org}, I run the Kubernetes platform that the
+        company’s products share. I’ve also built{" "}
+        <a href="/work/comfortme">a bus booking service</a>,{" "}
+        <a href="/work/runit">a platform that pays creators</a> and{" "}
+        <a href="/work/bank-ledger">a bank ledger</a>.
       </p>
-      <p>Most of my work comes down to one question: what happens when something fails halfway?</p>
+      <p>
+        Most of the work is in the awkward moments: the payment confirmed twice, the connection that
+        drops halfway, two people after the last seat.
+      </p>
       <ul class="contact" role="list">
         <li>
           <a href={`mailto:${person.email}`}>Email</a>
@@ -94,15 +96,13 @@ const structuredData = {
         <li class="entry">
           <span class="margin">{job.when}</span>
           <div>
-            <h3>
-              {job.title}, {job.url ? <a href={job.url}>{job.org}</a> : job.org}
-            </h3>
+            <h3>{job.org ? `${job.title}, ${job.org}` : job.title}</h3>
             <p>{job.summary}</p>
-            {job.org.startsWith("Runit") && (
-              <ul class="clients muted small" role="list" aria-label="Client sites">
-                {clientSites.map((site) => (
+            {job.links && (
+              <ul class="clients muted small" role="list" aria-label="Links">
+                {job.links.map((link) => (
                   <li>
-                    <a href={site.url}>{site.name}</a>
+                    <a href={link.url}>{link.name}</a>
                   </li>
                 ))}
               </ul>

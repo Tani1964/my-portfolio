@@ -43,7 +43,8 @@ const outside = projects.filter((p) => p.resume);
           <span class="margin">{job.when}</span>
           <div>
             <h3>
-              {job.title}, {job.org} <span class="muted place">{job.place}</span>
+              {job.org ? `${job.title}, ${job.org}` : job.title}{" "}
+              <span class="muted place">{job.place}</span>
             </h3>
             <ul>
               {job.points.map((point) => (
@@ -179,13 +180,13 @@ const outside = projects.filter((p) => p.resume);
 
   @page {
     size: A4;
-    margin: 13mm 15mm;
+    margin: 11mm 15mm;
   }
 
   @media print {
     :global(body) {
-      font-size: 9.25pt;
-      line-height: 1.42;
+      font-size: 9pt;
+      line-height: 1.38;
     }
 
     :global(.page) {
@@ -215,7 +216,7 @@ const outside = projects.filter((p) => p.resume);
     }
 
     .section {
-      margin-top: 1.15rem;
+      margin-top: 0.9rem;
     }
 
     .section > h2 {
@@ -229,11 +230,11 @@ const outside = projects.filter((p) => p.resume);
     }
 
     .section > .entries > li {
-      padding-block: 0.5rem;
+      padding-block: 0.4rem;
     }
 
     dl.entries > div {
-      padding-block: 0.25rem;
+      padding-block: 0.2rem;
     }
 
     .entry li + li {

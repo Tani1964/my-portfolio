@@ -22,7 +22,7 @@ export const projects: Project[] = [
     when: "2026",
     kind: "Client work",
     summary:
-      "Bus booking for riders in Nigeria. The hard part is that two people want the same seat, and payment messages arrive twice.",
+      "Seat booking for scheduled buses in Nigeria. Two riders can’t buy the same seat, and a payment confirmed twice is handled once.",
     description:
       "How ComfortMe, a bus booking service, avoids selling a seat twice or handling a payment twice.",
     resume:
@@ -32,12 +32,27 @@ export const projects: Project[] = [
     links: [{ label: "comfortmeng.com", url: "https://comfortmeng.com" }],
   },
   {
+    slug: "runit",
+    title: "RunIt",
+    when: "2026",
+    kind: "Personal project",
+    summary:
+      "Businesses fund campaigns, creators do the work, and a ledger accounts for every kobo between the deposit and the bank withdrawal.",
+    description:
+      "How RunIt, a platform that pays creators in Nigeria, accounts for money from deposit to bank withdrawal.",
+    resume:
+      "A platform where businesses fund campaigns and creators are paid for approved work. Double-entry ledger, reserved budgets, and bank withdrawals that are safe to retry.",
+    role: "Sole engineer",
+    stack: "TypeScript, Next.js, MongoDB, Flutterwave, Vitest, Playwright",
+    links: [{ label: "runit-tech.com", url: "https://www.runit-tech.com/" }],
+  },
+  {
     slug: "platform",
-    title: "A shared platform for many products",
+    title: "One platform, many products",
     when: "2026",
     kind: "Employment",
     summary:
-      "The Kubernetes platform at NewWave: databases, sign-in, messaging and routing, described in Terraform so that a new product doesn’t start from nothing.",
+      "A new product at NewWave picks the database, sign-in and messaging it needs from about thirty Terraform modules, instead of starting from nothing.",
     description:
       "How the products at NewWave Technologies share one Kubernetes platform, described in Terraform.",
     role: "Main author of the Terraform repository",
@@ -50,7 +65,7 @@ export const projects: Project[] = [
     when: "2026",
     kind: "Personal project",
     summary:
-      "A simulated bank with a double-entry ledger. PostgreSQL itself refuses to save books that don’t balance. Includes a small ledger you can try.",
+      "A double-entry ledger where the database itself rejects books that don’t balance. There’s a small one on the page for you to try.",
     description:
       "A simulated bank with a double-entry ledger that PostgreSQL protects, and a small working example.",
     resume:
@@ -65,7 +80,7 @@ export const projects: Project[] = [
     when: "2026",
     kind: "Personal project",
     summary:
-      "The same problem without a database: how to move money between two files when either write can fail.",
+      "Files instead of a database, so nothing undoes a half-finished transfer for you. The program has to put the money back itself.",
     description:
       "A core banking system in COBOL that undoes half-finished transfers without a database to help.",
     resume:
@@ -78,26 +93,36 @@ export const projects: Project[] = [
 
 export const alsoBuilt = [
   {
+    title: "Dona",
+    detail:
+      "Send a gift box in Lagos. You choose what goes in it, or they do. Built with one other developer.",
+    link: { label: "Live site", url: "https://dona.ng/" },
+  },
+  {
+    title: "CardCraft",
+    detail:
+      "Design a digital business card or a portfolio site, then share it by link, QR code or NFC tag.",
+    link: { label: "Live site", url: "https://cardcraft-azure.vercel.app/" },
+  },
+  {
     title: "EMS",
     detail:
-      "Course management for schools and training companies, each with its own branding, payments and wallet.",
+      "Course management for schools and training companies. Each gets its own branding, payments and wallet.",
     link: { label: "Live site", url: "https://ems-rho-blond.vercel.app/" },
   },
   {
-    title: "MetricFlow",
-    detail:
-      "A data pipeline on Temporal that retries failed steps, with its own Prometheus metrics.",
-    link: { label: "Code", url: "https://github.com/Tani1964/MetricFlow" },
-  },
-  {
     title: "Compiler X-ray",
-    detail:
-      "Shows each stage of a small compiler: tokens, syntax tree, intermediate code, instructions.",
+    detail: "Shows what a small compiler does at each stage, from tokens to machine instructions.",
     link: { label: "Code", url: "https://github.com/Tani1964/compiler_api" },
   },
   {
+    title: "Fractals",
+    detail: "Branching trees drawn on a canvas, with sliders to bend them into something else.",
+    link: { label: "Try it", url: "https://fractals-topaz.vercel.app/" },
+  },
+  {
     title: "Pong",
-    detail: "Written in 16-bit x86 assembly for DOS, with no libraries.",
+    detail: "In 16-bit x86 assembly for DOS, where even drawing the ball is your problem.",
     link: { label: "Code", url: "https://github.com/Tani1964/ping_pong" },
   },
 ];

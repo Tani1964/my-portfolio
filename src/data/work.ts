@@ -37,7 +37,7 @@ export const projects: Project[] = [
     when: "2026",
     kind: "Personal project",
     summary:
-      "Businesses fund campaigns, creators do the work, and a ledger accounts for every kobo between the deposit and the bank withdrawal.",
+      "Businesses fund campaigns, creators do the work, and a ledger accounts for all the money between the deposit and the bank withdrawal.",
     description:
       "How RunIt, a platform that pays creators in Nigeria, accounts for money from deposit to bank withdrawal.",
     resume:
@@ -114,6 +114,12 @@ export const alsoBuilt = [
     title: "Compiler X-ray",
     detail: "Shows what a small compiler does at each stage, from tokens to machine instructions.",
     link: { label: "Code", url: "https://github.com/Tani1964/compiler_api" },
+  },
+  {
+    title: "Robot vacuum",
+    detail:
+      "An Arduino robot that cleans as it drives. When something is in the way, it stops, looks around and turns towards the clearer side.",
+    link: { label: "Code", url: "https://github.com/Tani1964/obstacle_avioding_robot" },
   },
   {
     title: "Fractals",
